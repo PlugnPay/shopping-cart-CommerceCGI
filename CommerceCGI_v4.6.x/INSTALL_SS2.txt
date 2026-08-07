@@ -1,0 +1,45 @@
+====================================================
+PlugnPay Smart Screens v2 Module
+Payment Module for CommerceCGI 4.6.x (4.6.3)
+====================================================
+
+***** IMPORTANT NOTES *****
+This module is provided "AS IS". Limited technical support assistance
+will be given to help diagnose/address problems with this module.
+
+This module redirects customers to PlugnPay hosted Smart Screens
+(https://pay1.plugnpay.com/pay/). CommerceCGI does not collect
+sensitive payment data at checkout. HTTPS on your store is strongly
+recommended for return URL / session handling.
+
+Authorization is auth-only. Capture, void, and refund are performed
+in PlugnPay Merchant Admin.
+
+Compatible with CommerceCGI 4.6.x (target 4.6.3). Behavior aligned with
+ZenCart PlugnPaySs2 v1.0.1.
+***************************
+
+To Install:
+
+1. Download commercecgi_4.6.x_ss2_module.zip from this folder
+   (or use the src/ tree in this repository).
+
+2. Upload gateway/PlugnPaySS2-order_lib.pl into the CommerceCGI
+   gateway/ folder (chmod 755).
+
+3. In CommerceCGI admin, activate PlugnPaySS2 and configure:
+     Gateway Account    = your PlugnPay username
+     Currency Code      = USD (or CAD/GBP/EUR/AUD/NZD)
+
+   Checkout always posts to https://pay1.plugnpay.com/pay/
+   (fixed in the module; not merchant-configurable).
+
+   NOTE: configuration/ must be writable by the web server so
+   Manager can create configuration/PlugnPaySS2-user_lib.pl.
+
+See the package overview:
+  CommerceCGI_v4.6.x/README.md
+
+Source (development):
+  src/gateway/PlugnPaySS2-order_lib.pl
+  src/readme_install_ss2.txt

@@ -1,15 +1,19 @@
 # Shopping Cart - CommerceCGI Payment Modules
 
 Easy to install payment modules for the CommerceCGI shopping cart.
-Multiple payment styles may be supported over time; this repo currently offers a legacy hosted checkout module.
+Multiple payment styles are supported, each covering a different checkout need.
 
 ## Downloads by CommerceCGI version
 
-### CommerceCGI v4.6.x (legacy)
+### CommerceCGI v4.6.x (current — target 4.6.3)
 
-* **Smart Screens v1** — gateway hosted checkout
+* **Smart Screens v2** — gateway hosted checkout (recommended)
+  - [Download](./CommerceCGI_v4.6.x/commercecgi_4.6.x_ss2_module.zip)
+  - Source: [./CommerceCGI_v4.6.x/src/gateway/PlugnPaySS2-order_lib.pl](./CommerceCGI_v4.6.x/src/gateway/PlugnPaySS2-order_lib.pl)
+  - Docs: [package README](./CommerceCGI_v4.6.x/README.md) · [INSTALL_SS2.txt](./CommerceCGI_v4.6.x/INSTALL_SS2.txt)
+* **Smart Screens v1** — legacy hosted checkout (`pay.cgi`)
   - [Download](./CommerceCGI_v4.6.x/commercecgi_4.6.x_ss_module.zip)
-  - Source: [./CommerceCGI_v4.6.x/src/](./CommerceCGI_v4.6.x/src/) (`gateway/PlugnPaySS-order_lib.pl`)
+  - Source: [./CommerceCGI_v4.6.x/src/gateway/PlugnPaySS-order_lib.pl](./CommerceCGI_v4.6.x/src/gateway/PlugnPaySS-order_lib.pl)
   - Docs: [package README](./CommerceCGI_v4.6.x/README.md) · [readme_install.txt](./CommerceCGI_v4.6.x/src/readme_install.txt)
 
 Package overview: [./CommerceCGI_v4.6.x/README.md](./CommerceCGI_v4.6.x/README.md)
@@ -18,7 +22,16 @@ Package overview: [./CommerceCGI_v4.6.x/README.md](./CommerceCGI_v4.6.x/README.m
 
 For complete instructions, open the README inside the zip (or the linked docs above).
 
-### CommerceCGI 4.6.x
+### CommerceCGI 4.6.x — Smart Screens v2
+
+1. Download [commercecgi_4.6.x_ss2_module.zip](./CommerceCGI_v4.6.x/commercecgi_4.6.x_ss2_module.zip).
+2. Upload `PlugnPaySS2-order_lib.pl` into the cart’s `gateway` folder (`chmod 755`).
+3. Activate **PlugnPaySS2** under CommerceCGI admin.
+4. Set Gateway Account and currency (checkout URL is fixed to `https://pay1.plugnpay.com/pay/`).
+
+- Quick install: [CommerceCGI_v4.6.x/INSTALL_SS2.txt](./CommerceCGI_v4.6.x/INSTALL_SS2.txt)
+
+### CommerceCGI 4.6.x — Smart Screens v1 (legacy)
 
 1. Download [commercecgi_4.6.x_ss_module.zip](./CommerceCGI_v4.6.x/commercecgi_4.6.x_ss_module.zip).
 2. Upload `PlugnPaySS-order_lib.pl` into the cart’s `gateway` folder (`chmod 755`).
@@ -27,24 +40,33 @@ For complete instructions, open the README inside the zip (or the linked docs ab
 
 ## Usage
 
+### Smart Screens v2
+
+* Hosted checkout at `https://pay1.plugnpay.com/pay/`.
+* CommerceCGI does **not** collect sensitive payment data at checkout.
+* Customer is redirected to PlugnPay, then returned via POST after approval or decline.
+* Authorization-only (`pb_post_auth=no`); settle / capture in PlugnPay Merchant Admin.
+* Return checks: amount, gateway account, and cart id (ZenCart SS2 parity).
+* No Remote Client Password required.
+* Module version **1.0.0** for CommerceCGI **4.6.3** / 4.6.x.
+* No public demo account — use merchant-supplied credentials.
+
 ### Smart Screens v1 (legacy)
 
 * Hosted checkout at `https://pay1.plugnpay.com/payment/pay.cgi`.
-* CommerceCGI does **not** collect sensitive payment data at checkout.
-* Customer is redirected to PlugnPay, then returned to CommerceCGI after approval or decline.
-* Order line items are **not** sent to PlugnPay; use the cart’s order tracking and email notifications for purchase details.
-* HTTPS on your store is not required for this hosted flow, but is still recommended.
-* For CommerceCGI **4.6.x** (created for 4.6.1). Provided AS IS with limited support.
+* Prefer Smart Screens **v2** for new installs.
+* Order line items are not sent to PlugnPay; use cart order tracking and email notifications.
 
 ## Repository layout
 
 ```
 shopping-cart-CommerceCGI/
   README.md
-  CommerceCGI_v4.6.x/     # legacy (4.6.x) — Smart Screens v1
-    README.md
+  CommerceCGI_v4.6.x/     # 4.6.x — Smart Screens v1 + v2
+    INSTALL_SS2.txt
     commercecgi_4.6.x_ss_module.zip
-    src/                  # development source (copy gateway file into cart)
+    commercecgi_4.6.x_ss2_module.zip
+    src/                  # development source
 ```
 
 ## Support
